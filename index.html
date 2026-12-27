@@ -216,7 +216,7 @@ function show(){
   }
   for(const {box,links} of comparisons){
     for(const [a,target] of links)a.hidden=onlyStill&&!isStill(target);
-    box.hidden=links.every(([a])=>a.hidden);
+    box.hidden=onlyStill&&links.length>0&&links.every(([a])=>a.hidden);
   }
   for(const b of cats)put(b,b.dataset.c===current);
   $('still-info').hidden=!onlyStill;
